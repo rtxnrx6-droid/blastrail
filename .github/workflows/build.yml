@@ -9,6 +9,12 @@ jobs:
         uses: actions/checkout@v6
       - name: unzip the project
         run: unzip -q blastrail-26.3-source.zip -d project
+      - name: fix the two swing lines
+        run: |
+          F=project/src/main/java/com/blastrail/BlastRailClient.java
+          sed -i '250s|player.swing(InteractionHand.MAIN_HAND);|player.swing(InteractionHand.MAIN_HAND, inv.getItem(p.railSlot()).getInteractAnimation(), false);|' $F
+          sed -i '266s|player.swing(InteractionHand.MAIN_HAND);|player.swing(InteractionHand.MAIN_HAND, inv.getItem(p.cartSlot()).getInteractAnimation(), false);|' $F
+          grep -n "swing" $F
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
